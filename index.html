@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Focus Coach</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <meta name="theme-color" content="#0D0D0D" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <span class="dot"></span>
+          <span class="wordmark">focus coach</span>
+        </div>
+        <div class="actions">
+          <button id="soundToggle" class="btn secondary" aria-pressed="true">
+            Sound: On
+          </button>
+          <a class="btn link" href="#about" id="aboutLink">About</a>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="panel video-panel">
+          <div class="video-wrap">
+            <video id="inputVideo" playsinline></video>
+            <canvas id="overlay" class="overlay"></canvas>
+            <div class="hud">
+              <div class="chip" id="gazeChip">Gaze: —</div>
+              <div class="chip" id="postureChip">Posture: —</div>
+              <div class="chip" id="handsChip">Hands: —</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="startBtn" class="btn primary">Start</button>
+            <button id="pauseBtn" class="btn" disabled>Pause</button>
+            <button id="resetBtn" class="btn" disabled>Reset</button>
+          </div>
+        </section>
+
+        <section class="panel timer-panel">
+          <div class="timer-display" id="timerDisplay">30:00</div>
+          <div class="timer-sub">
+            <div class="subtitle">Focus session</div>
+            <div class="hint">
+              You’ll be nudged if you look away. At 30 minutes, take a short
+              break.
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div>Designed with a nod to OpenAI × Teenage Engineering</div>
+        <div class="tiny">Camera data stays on-device.</div>
+      </footer>
+    </div>
+
+    <div class="break-modal" id="breakModal" hidden>
+      <div class="break-card">
+        <div class="break-title">Time for a short break</div>
+        <div class="break-copy">
+          Stand up, stretch, look away for 20–30 seconds.
+        </div>
+        <div class="break-actions">
+          <button id="resumeBtn" class="btn primary">Resume</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MediaPipe libs -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
